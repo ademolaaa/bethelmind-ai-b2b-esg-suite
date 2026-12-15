@@ -1,3 +1,33 @@
+## ?? Get Pro Licenses & Live APIs
+
+- **Live EU ESG API Docs**: https://esg.bethelmindanalytics.com/docs
+- **Live B2B & Web API Docs**: https://api.bethelmindanalytics.com/docs
+- **Hosted Streamable HTTP MCP**: `https://mcp.bethelmindanalytics.com/mcp`
+- **Apify Store (Pay-Per-Event)**:
+  - [EU ESG Compliance Suite](https://apify.com/thankful_flatworm/eu-esg-compliance-suite)
+  - [HTML & URL to Clean LLM Markdown](https://apify.com/thankful_flatworm/html-to-llm-markdown-cleaner)
+  - [SEO, Redirect & SSL Security Inspector](https://apify.com/thankful_flatworm/seo-ssl-redirect-inspector)
+
+### ?? Direct Selar Pro Product Licenses
+- **10_in_1_bundle**: https://selar.com/r7e7yi9928
+- **qr_code_link_clipper**: https://selar.com/3319711888
+- **b2b_lead_domain_verifier**: https://selar.com/9h6177v2c7
+- **seo_redirect_ssl_inspector**: https://selar.com/9t78cau7s6
+- **html_url_llm_markdown_api**: https://selar.com/y911996m3v
+- **eu_green_claims_api**: https://selar.com/99gzc69895
+- **nlp_entity_readability_api**: https://selar.com/1shu576051
+- **messy_csv_lead_normalizer_api**: https://selar.com/m7018b8709
+- **phone_e164_iban_vat_api**: https://selar.com/7e05r54ia2
+- **ip_reverse_dns_rdap_intel_api**: https://selar.com/9c266168h9
+- **global_fiat_fx_rates_api**: https://selar.com/v025u43705
+- **eudr_geojson_polygon_validator_api**: https://selar.com/6171x73613
+- **scope3_carbon_ledger_api**: https://selar.com/6071872j11
+- **world_bank_esf_ifc_esia_api**: https://selar.com/75n1mu9171
+- **eu_cbam_emissions_xml_api**: https://selar.com/0531y7z00e
+- **storefront**: https://selar.com/m/oyelakintosin
+
+---
+
 # Bethelmind AI, B2B & EU ESG Compliance Suite
 
 Live **Browser Extensions** and **REST APIs** for B2B Lead Verification, LLM Markdown, SEO/SSL Audits, QR Codes, Academic Citations, and EU ESG Compliance.
