@@ -1,0 +1,29 @@
+name: Daily Telegram Channel Tip
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  post-tip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post Rotating Tip to @BethelmindGrowth
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import datetime, json, os, urllib.request
+          tips = [
+              "📧 *Cold Email Tip:* Always check MX & disposable status before sending. Test any email free in @BethelmindEmailVerifyBot!",
+              "🔍 *SEO Tip:* Broken redirects & expired SSL kill rankings. Audit any domain in 3 seconds with @BethelmindSeoAuditBot!",
+              "📝 *AI Token Tip:* Stop pasting raw HTML into ChatGPT. Convert any URL to clean Markdown with @BethelmindWebToMdBot!",
+              "🌿 *EU Export Tip:* Pre-validate your EUDR GeoJSON polygons before customs blocks your shipment: @BethelmindEsgEudrBot!",
+          ]
+          tip = tips[datetime.datetime.utcnow().day % len(tips)]
+          data = json.dumps({'chat_id': '@BethelmindGrowth', 'text': tip + '\n\n🌐 Live Web Dashboard (2 Free Tries): https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite\n🔑 All-Access Key ($29/mo): https://selar.com/98i8q790p0', 'parse_mode': 'Markdown', 'disable_web_page_preview': True}).encode()
+          req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/sendMessage", data=data, headers={'Content-Type': 'application/json'})
+          with urllib.request.urlopen(req) as r:
+              print('POSTED:', r.status)
+          EOF
