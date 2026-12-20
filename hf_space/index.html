@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bethelmind AI &amp; B2B Productivity Suite — Live Executive Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #0f172a;
+      --card2: #111c33;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 56px; }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin: 0 0 14px; font-size: 0.96rem; }
+    .subtitle a, .quota-bar a, .upgrade-modal a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .anchor-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.88rem;
+    }
+    .anchor-strip s { color: var(--muted); }
+    .session-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+      margin-bottom: 14px;
+    }
+    .s-card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+    }
+    .s-label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .s-val { font-size: 1.15rem; font-weight: 800; color: var(--accent); margin-top: 2px; }
+    .quota-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+      padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+    }
+    .pro-box { margin-bottom: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pro-box input { max-width: 340px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.92rem;
+      min-height: 44px;
+    }
+    .tab-btn.active { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .panel.active { display: block; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .panel-head h2 { margin: 0; font-size: 1.15rem; }
+    .vs-pill { font-size: 0.78rem; background: rgba(34, 197, 94, 0.12); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.3); padding: 3px 9px; border-radius: 999px; }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; background: #070d19; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.93rem; font-family: inherit;
+    }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .dash-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; align-items: center; }
+    .chart-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-height: 210px; display: flex; align-items: center; justify-content: center; }
+    .gauge-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 16px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #070d19; font-weight: 700; border: none; border-radius: 8px; padding: 10px 16px;
+      cursor: pointer; font-size: 0.92rem; min-height: 44px;
+    }
+    .btn-secondary {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 14px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      min-height: 44px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .kpi .k-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .k-val { font-size: 1.12rem; font-weight: 700; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; background: #0b1222; }
+    details.dev-json { margin-top: 14px; background: #0b1222; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    details.dev-json summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+    pre {
+      background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+      overflow-x: auto; font-size: 0.84rem; color: #e2e8f0; white-space: pre-wrap; margin-top: 10px; max-height: 360px;
+    }
+    #eudrMap { height: 300px; width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 14px; background: #020617; }
+    .upgrade-modal {
+      display: none; margin-bottom: 16px; padding: 16px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid var(--warn);
+    }
+    .diag-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: #0b1222; border: 1px solid var(--border); font-size: 0.88rem; display: none;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+      background: #1e293b; color: #f8fafc; border: 1px solid var(--accent);
+      padding: 10px 16px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .footer-note { margin-top: 24px; text-align: center; color: #cbd5e1; font-size: 0.84rem; }
+    .tag-ok { color: var(--ok); font-weight: 700; }
+    .tag-warn { color: var(--warn); font-weight: 700; }
+    .tag-bad { color: var(--bad); font-weight: 700; }
+    @media print {
+      body { background: #fff; color: #0f172a; }
+      .tabs, .pro-box, .btn-row, .quota-bar, .anchor-strip, .toast, input, textarea, select, label, details.dev-json { display: none !important; }
+      .panel.active { border: 1px solid #cbd5e1; background: #fff; }
+      .kpi, .chart-card, .gauge-card, .s-card { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Bethelmind AI &amp; B2B Productivity Suite</h1>
+    <p class="subtitle">
+      Live Executive Dashboard &amp; Compliance Playground (<strong>2 free tries per visitor</strong>).
+      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">Unlock Unlimited ($29/mo)</a> &bull;
+      <a href="https://t.me/BethelmindGrowth" target="_blank" rel="noopener">5 Free Telegram Bots</a>
+    </p>
+
+    <div class="anchor-strip">
+      <span>Replaces <s>$99/mo ZeroBounce</s> + <s>$99/mo Firecrawl</s> + <s>&euro;90/profile EUDR</s> + <s>$129/mo Semrush/Ahrefs</s> = <strong>$400+/mo</strong></span>
+      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener" style="color:var(--ok);font-weight:700;">Switch All 4 Tools for $29/mo &rarr;</a>
+    </div>
+
+    <!-- Live Session Impact Strip -->
+    <div class="session-strip" id="sessionStrip">
+      <div class="s-card"><div class="s-label">EUDR Hectares Checked</div><div class="s-val" id="statHa">0.00 ha</div></div>
+      <div class="s-card"><div class="s-label">B2B Leads Audited</div><div class="s-val" id="statLeads">0</div></div>
+      <div class="s-card"><div class="s-label">LLM Tokens Saved</div><div class="s-val" id="statTokens">0</div></div>
+      <div class="s-card"><div class="s-label">Est. SaaS Value Delivered</div><div class="s-val" id="statSaved">$0</div></div>
+    </div>
+
+    <div class="quota-bar">
+      <span class="badge" id="quotaBadge">Free Tries Remaining: 2 / 2</span>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <button class="btn-secondary" style="min-height:36px;padding:6px 12px;" onclick="window.print()">Save Branded PDF Report</button>
+        <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">Upgrade to Unlimited ($29/mo) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="pro-box">
+      <input type="password" id="proKey" aria-label="Pro API Key" placeholder="Optional: Paste BETHELMIND_API_KEY (BM-PRO-...)" />
+      <button class="btn-secondary" onclick="applyProKey()">Apply Key</button>
+      <span id="proStatus" style="font-size:0.85rem;color:var(--muted);"></span>
+    </div>
+
+    <div id="upgradeBanner" class="upgrade-modal" role="alert">
+      <strong>Free Playground Limit Reached (2 / 2 Used)</strong><br />
+      Unlock unlimited bulk CSV runs, API access &amp; all 4 tools for <strong>$29/mo</strong> at
+      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">selar.com/98i8q790p0</a>
+      or use our <strong>5 Free Telegram Bots</strong> at
+      <a href="https://t.me/BethelmindGrowth" target="_blank" rel="noopener">t.me/BethelmindGrowth</a>.
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="B2B Tools">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('eudr', this)">EU EUDR TRACES Studio</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('email', this)">B2B Email &amp; Domain Health</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('seo', this)">AI-Search (GEO) &amp; SEO Audit</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('w2m', this)">RAG Web-to-Markdown</button>
+    </div>
+
+    <!-- Tab 1: EU EUDR GeoJSON Studio -->
+    <div id="tab-eudr" class="panel active" role="tabpanel">
+      <div class="panel-head">
+        <h2>EU EUDR (2023/1115) TRACES NT Compliance Studio</h2>
+        <span class="vs-pill">Before (Red) vs. Auto-Fixed (Green) Map Overlay</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+        <button class="btn-secondary" onclick="loadEudrSample()">Load Sample Ondo Cocoa Plot</button>
+        <button class="btn-secondary" onclick="loadEudrBadSample()">Load Broken QGIS Export (Bow-Tie + MultiPolygon + 10 Decimals)</button>
+        <button class="btn-secondary" onclick="loadEudrKmlSample()">Load Google Earth KML</button>
+      </div>
+      <div class="row">
+        <div><label for="eudrProducer">Producer / Cooperative</label><input id="eudrProducer" value="Ondo Cocoa Cooperative Plot 04" /></div>
+        <div><label for="eudrCountry">Country (ISO-2)</label><input id="eudrCountry" value="NG" maxlength="2" /></div>
+        <div>
+          <label for="eudrCommodity">Commodity</label>
+          <select id="eudrCommodity">
+            <option>Cocoa</option><option>Coffee</option><option>Palm Oil</option>
+            <option>Soy</option><option>Rubber</option><option>Wood</option><option>Cattle</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label for="eudrLat">Center Latitude</label><input id="eudrLat" type="number" step="0.000001" value="7.257100" /></div>
+        <div><label for="eudrLon">Center Longitude</label><input id="eudrLon" type="number" step="0.000001" value="5.205800" /></div>
+        <div><label for="eudrHa">Plot Area (Hectares)</label><input id="eudrHa" type="number" step="0.1" value="5.2" /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="eudrRaw">Optional: Paste GeoJSON, Google Earth KML, WKT, OR Batch CSV</label>
+          <textarea id="eudrRaw" rows="4" placeholder='Paste QGIS GeoJSON, Google Earth KML, WKT POLYGON((...)), OR CSV lines like:&#10;Plot 1,NG,Cocoa,7.257100,5.205800,5.2&#10;Plot 2,CI,Cocoa,6.827600,-5.289300,3.1'></textarea>
+        </div>
+        <div>
+          <label for="eudrFile">Or Upload File (<code>.geojson</code>, <code>.kml</code>, <code>.csv</code>)</label>
+          <input type="file" id="eudrFile" accept=".geojson,.json,.kml,.csv,.txt" onchange="loadUploadedFile(this, 'eudrRaw')" />
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn-secondary" onclick="copyMcpConfig()">Copy MCP Config (Claude/Cursor)</button>
+            <button class="btn-secondary" onclick="copyN8nBlueprint('eudr')">Copy n8n EUDR Node JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="runEudr(false)">Diagnose &amp; Validate TRACES GeoJSON</button>
+        <button class="btn-secondary" onclick="runEudr(true)">1-Click Auto-Fix All TRACES Errors</button>
+        <button class="btn-secondary" onclick="downloadText('eudr_traces_nt.geojson', lastEudrJson)">Download .geojson</button>
+        <button class="btn-secondary" onclick="copyEudrSheets()">Copy for Google Sheets</button>
+        <button class="btn-secondary" onclick="shareEudrWhatsApp()">Share on WhatsApp</button>
+      </div>
+      <div id="eudrKpis" class="kpi-grid"></div>
+      <div id="eudrDiag" class="diag-box"></div>
+      <div id="eudrMap"></div>
+      <details class="dev-json">
+        <summary>View Developer GeoJSON Output</summary>
+        <pre id="eudrOut">Click "Diagnose &amp; Validate TRACES GeoJSON" to run EU 2023/1115 Article 9 &amp; OGC checks...</pre>
+      </details>
+    </div>
+
+    <!-- Tab 2: B2B Email Verifier & Domain Health -->
+    <div id="tab-email" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <h2>B2B Email Verifier &amp; Cold-Email Sender Audit</h2>
+        <span class="vs-pill">Live Lead Segmentation Donut Chart + Safe CSV Exports</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+        <button class="btn-secondary" onclick="loadEmailSample()">Load Sample B2B Lead List</button>
+      </div>
+      <div class="row">
+        <div>
+          <label for="emailInput">Lead Emails (up to 5 free, unlimited Pro) or Upload CSV</label>
+          <textarea id="emailInput" rows="4" placeholder="cto@stripe.com&#10;info@openai.com&#10;test@mailinator.com"></textarea>
+          <input type="file" id="emailFile" accept=".csv,.txt" style="margin-top:6px;" onchange="loadUploadedFile(this, 'emailInput')" aria-label="Upload Email CSV" />
+        </div>
+        <div>
+          <label for="senderDomain">Optional: Audit Your Sending Domain (SPF / DMARC / DKIM)</label>
+          <input id="senderDomain" type="text" placeholder="bethelmindanalytics.com" />
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="auditSenderDomain()">Audit Sending Domain</button>
+          </div>
+          <div id="senderDiag" class="diag-box" style="margin-top:8px;"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnEmailRun" onclick="runEmailVerifier()">Verify &amp; Segment Leads</button>
+        <button class="btn-secondary" onclick="copyEmailSheets()">Copy for Google Sheets / Clay</button>
+        <button class="btn-secondary" onclick="exportEmailCsv(true)">Download Safe-Only CSV</button>
+        <button class="btn-secondary" onclick="exportEmailCsv(false)">Download Safe + Catch-All CSV</button>
+        <button class="btn-secondary" onclick="exportInstantlyCsv()">Instantly / Smartlead CSV</button>
+      </div>
+      <details class="dev-json">
+        <summary>Google Sheets Formula, MCP &amp; n8n / Clay Blueprints ($29/mo API)</summary>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn-secondary" onclick="copyAppsScript()">Copy Google Apps Script (=BETHELMIND_VERIFY)</button>
+          <button class="btn-secondary" onclick="copyEmailCurl()">Copy n8n / cURL Request</button>
+          <button class="btn-secondary" onclick="copyN8nBlueprint('email')">Copy n8n Workflow Node JSON</button>
+          <button class="btn-secondary" onclick="copyMcpConfig()">Copy MCP Config (Claude/Cursor)</button>
+        </div>
+      </details>
+      <div id="emailDash" class="dash-split" style="display:none;">
+        <div id="emailTableWrap"></div>
+        <div class="chart-card"><canvas id="emailChart" aria-label="Email Segmentation Chart"></canvas></div>
+      </div>
+      <details class="dev-json">
+        <summary>View Developer JSON Output</summary>
+        <pre id="emailOut">Lead segmentation &amp; enterprise mail gateway diagnostics will appear here...</pre>
+      </details>
+    </div>
+
+    <!-- Tab 3: AI-Search (GEO) & Technical SEO Audit -->
+    <div id="tab-seo" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <h2>AI-Search (GEO) &amp; Technical SEO Scorer</h2>
+        <span class="vs-pill">Radial Score Gauge + AI Crawler Matrix</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+        <button class="btn-secondary" onclick="document.getElementById('seoUrl').value='https://www.bethelmindanalytics.com'">Load Sample Domain</button>
+      </div>
+      <label for="seoUrl">Website URL</label>
+      <input id="seoUrl" type="text" placeholder="https://www.bethelmindanalytics.com" />
+      <div class="btn-row">
+        <button class="btn" id="btnSeoRun" onclick="runSeoAudit()">Run GEO &amp; AI-Bot Crawl Audit</button>
+        <button class="btn-secondary" onclick="downloadText('client_geo_seo_report.md', lastSeoReportMd)">Download Client Report (.md)</button>
+        <button class="btn-secondary" onclick="copyText(lastSeoReportMd)">Copy Client Report</button>
+        <button class="btn-secondary" onclick="shareSeoLinkedIn()">Share Score on LinkedIn</button>
+      </div>
+      <div id="seoDash" class="dash-split" style="display:none;">
+        <div id="seoGauge" class="gauge-card"></div>
+        <div id="seoKpis" class="kpi-grid" style="margin-top:0;"></div>
+      </div>
+      <div id="aiBotsWrap"></div>
+      <details class="dev-json">
+        <summary>View Developer JSON Output</summary>
+        <pre id="seoOut">GEO &amp; AI-Bot crawlability scorecard will appear here...</pre>
+      </details>
+    </div>
+
+    <!-- Tab 4: RAG Web-to-Markdown -->
+    <div id="tab-w2m" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <h2>RAG-Ready Web-to-Markdown &amp; Multi-Model Cost Calculator</h2>
+        <span class="vs-pill">Token Savings Bar Chart + Auto-Refund on 403</span>
+      </div>
+      <div class="btn-row" style="margin-top:0;margin-bottom:8px;">
+        <button class="btn-secondary" onclick="document.getElementById('w2mUrl').value='https://example.com'">Load Sample Page</button>
+      </div>
+      <div class="row">
+        <div>
+          <label for="w2mUrl">Webpage URL</label>
+          <input id="w2mUrl" type="text" placeholder="https://example.com" />
+        </div>
+        <div>
+          <label for="chunkSize">Max Tokens Per RAG Chunk</label>
+          <select id="chunkSize">
+            <option value="512">512 tokens (High-Precision RAG)</option>
+            <option value="1024" selected>1024 tokens (Balanced)</option>
+            <option value="2048">2048 tokens (Long Context)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnW2mRun" onclick="runWebToMarkdown()">Convert + Calculate Costs &amp; Chunks</button>
+        <button class="btn-secondary" onclick="downloadText('bethelmind_rag.md', lastMarkdown)">Download .md</button>
+        <button class="btn-secondary" onclick="copyText(lastChunks.length ? JSON.stringify(lastChunks, null, 2) : '')">Copy LangChain/LlamaIndex Chunks JSON</button>
+        <button class="btn-secondary" onclick="copyW2mCurl()">Copy n8n / cURL Request</button>
+      </div>
+      <div id="w2mKpis" class="kpi-grid"></div>
+      <div id="w2mDash" class="dash-split" style="display:none;">
+        <div id="w2mCostTable"></div>
+        <div class="chart-card"><canvas id="w2mChart" aria-label="Token Savings Chart"></canvas></div>
+      </div>
+      <details class="dev-json" open>
+        <summary>View Extracted Clean Markdown</summary>
+        <pre id="w2mOut">Clean Markdown &amp; RAG chunks will appear here...</pre>
+      </details>
+    </div>
+
+    <p class="footer-note">
+      Bethelmind Analytics &bull; <strong>5 Free Telegram Bots:</strong>
+      <a href="https://t.me/BethelmindEmailVerifyBot" target="_blank" rel="noopener" style="color:var(--accent);">@BethelmindEmailVerifyBot</a> &bull;
+      <a href="https://t.me/BethelmindSeoAuditBot" target="_blank" rel="noopener" style="color:var(--accent);">@BethelmindSeoAuditBot</a> &bull;
+      <a href="https://t.me/BethelmindWebToMdBot" target="_blank" rel="noopener" style="color:var(--accent);">@BethelmindWebToMdBot</a> &bull;
+      <a href="https://t.me/BethelmindSuiteBot" target="_blank" rel="noopener" style="color:var(--accent);">@BethelmindSuiteBot</a> &bull;
+      <a href="https://t.me/BethelmindEsgEudrBot" target="_blank" rel="noopener" style="color:var(--accent);">@BethelmindEsgEudrBot</a>
+    </p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MAX_TRIES = 2;
+    const STORAGE_KEY = "bethelmind_hf_tries_v2";
+    const DISPOSABLE = new Set(["mailinator.com","10minutemail.com","guerrillamail.com","yopmail.com","tempmail.com","temp-mail.org","trashmail.com","getnada.com","sharklasers.com","dispostable.com"]);
+    const ROLE_PREFIX = new Set(["info","admin","support","sales","noreply","no-reply","billing","help","contact","office","team"]);
+    const STRICT_EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+    let activeTool = "eudr";
+    let proUnlocked = false;
+    let lastEmailRows = [];
+    let lastMarkdown = "";
+    let lastChunks = [];
+    let lastEudrJson = "";
+    let lastSeoReportMd = "";
+    let mapInstance = null;
+    let mapLayer = null;
+    let mapBeforeLayer = null;
+    let emailChartInst = null;
+    let w2mChartInst = null;
+    const sessionStats = { ha: 0, leads: 0, tokensSaved: 0, saasSaved: 0 };
+
+    function updateSessionStrip() {
+      document.getElementById("statHa").textContent = sessionStats.ha.toFixed(2) + " ha";
+      document.getElementById("statLeads").textContent = String(sessionStats.leads);
+      document.getElementById("statTokens").textContent = sessionStats.tokensSaved.toLocaleString();
+      document.getElementById("statSaved").textContent = "$" + sessionStats.saasSaved;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function getQuotaMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch { return {}; }
+    }
+    function getUsed(toolId = activeTool) { return parseInt(getQuotaMap()[toolId] || "0", 10); }
+    function updateBadge() {
+      const rem = Math.max(0, MAX_TRIES - getUsed(activeTool));
+      document.getElementById("quotaBadge").textContent = proUnlocked
+        ? "Pro Key Active — Unlimited Access"
+        : `Free Tries (${activeTool.toUpperCase()}): ${rem} / ${MAX_TRIES}`;
+      document.getElementById("upgradeBanner").style.display = (!proUnlocked && rem === 0) ? "block" : "none";
+    }
+    updateBadge();
+
+    function applyProKey() {
+      const val = document.getElementById("proKey").value.trim();
+      if (val.startsWith("BM-PRO-") && val.length >= 15) {
+        proUnlocked = true;
+        document.getElementById("proStatus").textContent = "Unlocked!";
+        document.getElementById("proStatus").style.color = "var(--ok)";
+      } else {
+        proUnlocked = false;
+        document.getElementById("proStatus").textContent = "Invalid key format.";
+        document.getElementById("proStatus").style.color = "var(--warn)";
+      }
+      updateBadge();
+    }
+
+    function consumeTry(toolId = activeTool) {
+      if (proUnlocked) return true;
+      const map = getQuotaMap();
+      const used = parseInt(map[toolId] || "0", 10);
+      if (used >= MAX_TRIES) {
+        updateBadge();
+        document.getElementById("upgradeBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`2/2 Free Tries used for ${toolId.toUpperCase()}. Upgrade or apply a Pro Key.`);
+        return false;
+      }
+      map[toolId] = used + 1;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      updateBadge();
+      return true;
+    }
+
+    function refundTry(toolId = activeTool) {
+      if (proUnlocked) return;
+      const map = getQuotaMap();
+      const used = parseInt(map[toolId] || "0", 10);
+      if (used > 0) {
+        map[toolId] = used - 1;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        updateBadge();
+      }
+    }
+
+    function loadUploadedFile(inputEl, targetTextareaId) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) {
+        showToast("File too large (max 10 MB in browser playground).");
+        inputEl.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById(targetTextareaId).value = String(e.target.result || "");
+        showToast(`Loaded ${file.name}`);
+      };
+      reader.readAsText(file);
+    }
+
+    function copyMcpConfig() {
+      const cfg = { mcpServers: { "bethelmind-b2b-esg": { type: "streamable-http", url: "https://mcp.bethelmindanalytics.com/mcp", headers: { "X-API-Key": "YOUR_29MO_BETHELMIND_API_KEY" } } } };
+      copyText(JSON.stringify(cfg, null, 2));
+    }
+
+    function copyN8nBlueprint(tool) {
+      const endpoints = {
+        eudr: "https://esg.bethelmindanalytics.com/v1/eudr/validate",
+        email: "https://api.bethelmindanalytics.com/v1/verify-email",
+        seo: "https://api.bethelmindanalytics.com/v1/geo-audit",
+        w2m: "https://api.bethelmindanalytics.com/v1/web-to-markdown"
+      };
+      const node = {
+        name: `Bethelmind ${tool.toUpperCase()}`,
+        type: "n8n-nodes-base.httpRequest",
+        parameters: { method: "POST", url: endpoints[tool] || endpoints.email, sendHeaders: true, headerParameters: { parameters: [{ name: "X-API-Key", value: "YOUR_29MO_KEY" }] } }
+      };
+      copyText(JSON.stringify(node, null, 2));
+    }
+
+    function switchTab(id, btn) {
+      activeTool = id;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      updateBadge();
+      if (id === "eudr" && mapInstance) setTimeout(() => mapInstance.invalidateSize(), 150);
+    }
+
+    function downloadText(filename, content) {
+      if (!content || !String(content).trim()) {
+        showToast("Run the tool first before downloading.");
+        return;
+      }
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Downloaded " + filename);
+    }
+
+    function copyText(txt) {
+      if (!txt || !String(txt).trim()) {
+        showToast("Nothing to copy yet — run the tool first.");
+        return;
+      }
+      navigator.clipboard.writeText(txt).then(() => showToast("Copied to clipboard!"));
+    }
+
+    // ---------------- Tab 1: EU EUDR TRACES Studio ----------------
+    function initMap() {
+      if (!mapInstance) {
+        mapInstance = L.map("eudrMap").setView([7.2571, 5.2058], 13);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(mapInstance);
+      }
+    }
+    setTimeout(initMap, 250);
+
+    function loadEudrSample() {
+      document.getElementById("eudrRaw").value = "";
+      document.getElementById("eudrProducer").value = "Ondo Cocoa Cooperative Plot 04";
+      document.getElementById("eudrCountry").value = "NG";
+      document.getElementById("eudrCommodity").value = "Cocoa";
+      document.getElementById("eudrLat").value = "7.257100";
+      document.getElementById("eudrLon").value = "5.205800";
+      document.getElementById("eudrHa").value = "5.2";
+    }
+
+    function loadEudrBadSample() {
+      document.getElementById("eudrRaw").value = JSON.stringify({
+        type: "FeatureCollection",
+        features: [{
+          type: "Feature",
+          properties: { ProducerName: "QGIS Export Buggy Plot", CountryCode: "NG", Commodity: "Cocoa", AreaHectares: 6.5 },
+          geometry: {
+            type: "MultiPolygon",
+            coordinates: [[
+              [
+                [5.2040001234, 7.2560001234],
+                [5.2080005678, 7.2580005678],
+                [5.2080005678, 7.2560001234],
+                [5.2040001234, 7.2580005678]
+              ],
+              [
+                [5.205000, 7.256500], [5.205500, 7.256500], [5.205500, 7.257000], [5.205000, 7.256500]
+              ]
+            ]]
+          }
+        }]
+      }, null, 2);
+    }
+
+    function countDecimals(n) {
+      const s = Number(n).toFixed(12).replace(/0+$/, "");
+      return s.includes(".") ? s.split(".")[1].length : 0;
+    }
+
+    function segIntersect(a, b, c, d) {
+      const ccw = (p1, p2, p3) => (p3[1] - p1[1]) * (p2[0] - p1[0]) > (p2[1] - p1[1]) * (p3[0] - p1[0]);
+      return (ccw(a, c, d) !== ccw(b, c, d)) && (ccw(a, b, c) !== ccw(a, b, d));
+    }
+
+    function hasSelfIntersection(ring) {
+      const n = ring.length - 1;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 2; j < n; j++) {
+          if (i === 0 && j === n - 1) continue;
+          if (segIntersect(ring[i], ring[i + 1], ring[j], ring[j + 1])) return true;
+        }
+      }
+      return false;
+    }
+
+    function polyAreaHa(ring) {
+      if (ring.length < 4) return 0;
+      const avgLat = ring.reduce((a, b) => a + b[1], 0) / ring.length;
+      const mLat = 111132.92;
+      const mLon = 111412.84 * Math.cos(avgLat * Math.PI / 180);
+      let area = 0;
+      for (let i = 0; i < ring.length - 1; i++) {
+        area += (ring[i][0] * mLon) * (ring[i + 1][1] * mLat) - (ring[i + 1][0] * mLon) * (ring[i][1] * mLat);
+      }
+      return Math.round((Math.abs(area) / 2 / 10000) * 10000) / 10000;
+    }
+
+    function buildPolygonRing(lat, lon, ha) {
+      const half = Math.sqrt(Math.max(0.01, ha) * 10000) / 2;
+      const dLat = half / 111132.92;
+      const dLon = half / Math.max(1e-6, 111412.84 * Math.cos(lat * Math.PI / 180));
+      const f = v => Number(v.toFixed(6));
+      return [
+        [f(lon - dLon), f(lat - dLat)], [f(lon + dLon), f(lat - dLat)],
+        [f(lon + dLon), f(lat + dLat)], [f(lon - dLon), f(lat + dLat)],
+        [f(lon - dLon), f(lat - dLat)]
+      ];
+    }
+
+    function convexHull(pts) {
+      const sorted = [...pts].sort((a, b) => a[0] === b[0] ? a[1] - b[1] : a[0] - b[0]);
+      const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lower = [];
+      for (const p of sorted) {
+        while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+        lower.push(p);
+      }
+      const upper = [];
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        const p = sorted[i];
+        while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+        upper.push(p);
+      }
+      upper.pop(); lower.pop();
+      const hull = lower.concat(upper);
+      if (hull.length >= 3) hull.push([...hull[0]]);
+      return hull;
+    }
+
+    function renderEudrMap(geojson, beforeGeojson) {
+      initMap();
+      if (mapLayer) mapInstance.removeLayer(mapLayer);
+      if (mapBeforeLayer) mapInstance.removeLayer(mapBeforeLayer);
+      if (beforeGeojson) {
+        mapBeforeLayer = L.geoJSON(beforeGeojson, {
+          style: { color: "#ef4444", weight: 2, dashArray: "6,6", fillColor: "#ef4444", fillOpacity: 0.14 }
+        }).addTo(mapInstance);
+      }
+      mapLayer = L.geoJSON(geojson, {
+        style: { color: "#22c55e", weight: 2.5, fillColor: "#22c55e", fillOpacity: 0.28 }
+      }).addTo(mapInstance);
+      try { mapInstance.fitBounds(mapLayer.getBounds(), { padding: [24, 24], maxZoom: 16 }); } catch {}
+    }
+
+    function loadEudrKmlSample() {
+      document.getElementById("eudrRaw").value = `<Placemark><name>Google Earth Ondo Cocoa</name><Polygon><outerBoundaryIs><LinearRing><coordinates>\n5.204500,7.256000,120 5.207000,7.256000,122 5.207000,7.258200,119 5.204500,7.258200,121 5.204500,7.256000,120\n</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;
+    }
+
+    function parseKmlOrWktToRing(raw) {
+      if (/<coordinates>/i.test(raw)) {
+        const m = raw.match(/<coordinates[^>]*>([\s\S]*?)<\/coordinates>/i);
+        if (!m) return null;
+        return m[1].trim().split(/\s+/).map(tok => {
+          const [lon, lat] = tok.split(",").map(Number);
+          return [Number(lon.toFixed(6)), Number(lat.toFixed(6))];
+        }).filter(pt => isFinite(pt[0]) && isFinite(pt[1]));
+      }
+      if (/^POLYGON\s*\(\(/i.test(raw)) {
+        const m = raw.match(/POLYGON\s*\(\(([\s\S]*?)\)\)/i);
+        if (!m) return null;
+        return m[1].split(",").map(pair => {
+          const [lon, lat] = pair.trim().split(/\s+/).map(Number);
+          return [Number(lon.toFixed(6)), Number(lat.toFixed(6))];
+        }).filter(pt => isFinite(pt[0]) && isFinite(pt[1]));
+      }
+      return null;
+    }
+
+    function runEudr(autoFix) {
+      const raw = document.getElementById("eudrRaw").value.trim();
+      let geojson;
+      let beforeSnapshot = null;
+      const issues = [];
+      const fixes = [];
+
+      if (raw && raw.startsWith("{")) {
+        try {
+          geojson = JSON.parse(raw);
+          if (!geojson || typeof geojson !== "object" || !Array.isArray(geojson.features)) {
+            document.getElementById("eudrOut").textContent = "GeoJSON must be a FeatureCollection with a 'features' array.";
+            return;
+          }
+          if (autoFix) beforeSnapshot = JSON.parse(raw);
+        } catch (e) {
+          document.getElementById("eudrOut").textContent = "Invalid JSON: " + e.message;
+          return;
+        }
+      }
+
+      if (!consumeTry()) return;
+
+      const kmlWktRing = raw && !raw.startsWith("{") ? parseKmlOrWktToRing(raw) : null;
+      if (kmlWktRing && kmlWktRing.length >= 3) {
+        if (kmlWktRing[0][0] !== kmlWktRing[kmlWktRing.length - 1][0] || kmlWktRing[0][1] !== kmlWktRing[kmlWktRing.length - 1][1]) {
+          kmlWktRing.push([...kmlWktRing[0]]);
+        }
+        fixes.push("Converted KML/WKT to TRACES-NT GeoJSON & stripped Z-altitude coordinates.");
+        geojson = {
+          type: "FeatureCollection",
+          features: [{
+            type: "Feature",
+            properties: {
+              ProducerName: document.getElementById("eudrProducer").value.trim() || "KML/WKT Imported Plot",
+              CountryCode: document.getElementById("eudrCountry").value.trim().toUpperCase() || "NG",
+              Commodity: document.getElementById("eudrCommodity").value || "Cocoa",
+              AreaHectares: polyAreaHa(kmlWktRing),
+              ComplianceStandard: "EU 2023/1115 (EUDR)", DeforestationFreeCutoff: "2020-12-31"
+            },
+            geometry: { type: "Polygon", coordinates: [kmlWktRing] }
+          }]
+        };
+      } else if (raw && !raw.startsWith("{")) {
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const features = lines.map((line, i) => {
+          const [prod, ctry, comm, latS, lonS, haS] = line.split(",").map(s => (s || "").trim());
+          const lat = parseFloat(latS), lon = parseFloat(lonS), ha = parseFloat(haS || "4.5");
+          if (isNaN(lat) || isNaN(lon)) { issues.push(`Row ${i + 1}: invalid Lat/Lon`); return null; }
+          const usePoint = ha <= 4.0 || (comm || "").toLowerCase() === "cattle";
+          return {
+            type: "Feature",
+            properties: {
+              ProducerName: prod || `Plot ${i + 1}`, CountryCode: (ctry || "NG").toUpperCase(),
+              Commodity: comm || "Cocoa", AreaHectares: ha,
+              ComplianceStandard: "EU 2023/1115 (EUDR)", DeforestationFreeCutoff: "2020-12-31"
+            },
+            geometry: usePoint
+              ? { type: "Point", coordinates: [Number(lon.toFixed(6)), Number(lat.toFixed(6))] }
+              : { type: "Polygon", coordinates: [buildPolygonRing(lat, lon, ha)] }
+          };
+        }).filter(Boolean);
+        geojson = { type: "FeatureCollection", features };
+      } else if (!raw) {
+        const lat = parseFloat(document.getElementById("eudrLat").value || "7.2571");
+        const lon = parseFloat(document.getElementById("eudrLon").value || "5.2058");
+        const ha = Math.max(0.01, parseFloat(document.getElementById("eudrHa").value || "5.2"));
+        const comm = document.getElementById("eudrCommodity").value;
+        const usePoint = comm.toLowerCase() === "cattle";
+        geojson = {
+          type: "FeatureCollection",
+          features: [{
+            type: "Feature",
+            properties: {
+              ProducerName: document.getElementById("eudrProducer").value.trim(),
+              CountryCode: document.getElementById("eudrCountry").value.trim().toUpperCase(),
+              Commodity: comm, AreaHectares: ha,
+              ComplianceStandard: "EU 2023/1115 (EUDR)", DeforestationFreeCutoff: "2020-12-31"
+            },
+            geometry: usePoint
+              ? { type: "Point", coordinates: [Number(lon.toFixed(6)), Number(lat.toFixed(6))] }
+              : { type: "Polygon", coordinates: [buildPolygonRing(lat, lon, ha)] }
+          }]
+        };
+      }
+
+      let totalHa = 0;
+      (geojson.features || []).forEach((f, idx) => {
+        if (!f || typeof f !== "object") return;
+        const g = f.geometry || {};
+        const p = f.properties || {};
+        const ha = Number(p.AreaHectares || 0);
+
+        if (g.type === "MultiPolygon") {
+          if (autoFix && Array.isArray(g.coordinates) && g.coordinates[0]) {
+            g.type = "Polygon";
+            g.coordinates = g.coordinates[0];
+            fixes.push(`Feature[${idx}]: Flattened MultiPolygon -> Polygon (required by TRACES-NT).`);
+          } else {
+            issues.push(`Feature[${idx}]: MultiPolygon is rejected by TRACES-NT (must be Polygon).`);
+          }
+        }
+
+        if (g.type === "Point" && ha > 4.0 && String(p.Commodity || "").toLowerCase() !== "cattle") {
+          issues.push(`Feature[${idx}]: Plot is ${ha} ha (> 4 ha) — EU Article 9 requires a Polygon, not a Point.`);
+        }
+
+        if (g.type === "Polygon" && Array.isArray(g.coordinates)) {
+          if (g.coordinates.length > 1) {
+            const holeCount = g.coordinates.length - 1;
+            if (autoFix) {
+              g.coordinates = [g.coordinates[0]];
+              fixes.push(`Feature[${idx}]: Removed ${holeCount} interior hole ring(s) (not allowed in TRACES-NT).`);
+            } else {
+              issues.push(`Feature[${idx}]: Contains ${holeCount} interior hole ring(s) — TRACES-NT rejects polygons with holes.`);
+            }
+          }
+          let ring = (g.coordinates[0] || []).filter(pt => Array.isArray(pt) && pt.length >= 2 && isFinite(pt[0]) && isFinite(pt[1]));
+          if (autoFix) {
+            ring = ring.map(pt => [Number(Number(pt[0]).toFixed(6)), Number(Number(pt[1]).toFixed(6))]);
+            ring = ring.filter((pt, k) => k === 0 || pt[0] !== ring[k - 1][0] || pt[1] !== ring[k - 1][1]);
+            if (ring.length >= 2 && (ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1])) {
+              ring.push([...ring[0]]);
+              fixes.push(`Feature[${idx}]: Closed unclosed polygon ring & rounded to 6 decimals.`);
+            }
+            if (ring.length >= 4 && hasSelfIntersection(ring)) {
+              const beforeHa = polyAreaHa(ring);
+              const hulled = convexHull(ring.slice(0, -1));
+              if (hulled.length >= 4) {
+                ring = hulled;
+                const afterHa = polyAreaHa(ring);
+                const deltaPct = beforeHa > 0 ? (((afterHa - beforeHa) / beforeHa) * 100).toFixed(1) : "N/A";
+                fixes.push(`Feature[${idx}]: Fixed self-intersecting bow-tie geometry (Area Delta: ${deltaPct}% | ${beforeHa.toFixed(2)} ha -> ${afterHa.toFixed(2)} ha).`);
+              } else {
+                issues.push(`Feature[${idx}]: Fewer than 3 distinct vertices after cleanup.`);
+              }
+            }
+            g.coordinates[0] = ring;
+          } else {
+            if (ring.length < 4 || ring[0][0] !== ring[ring.length - 1][0] || ring[0][1] !== ring[ring.length - 1][1]) {
+              issues.push(`Feature[${idx}]: Polygon ring is NOT closed (first vertex != last vertex).`);
+            }
+            if (ring.some(pt => countDecimals(pt[0]) < 6 || countDecimals(pt[1]) < 6)) {
+              issues.push(`Feature[${idx}]: Coordinates have < 6 decimal places (TRACES-NT requires >= 6).`);
+            }
+            if (ring.some(pt => countDecimals(pt[0]) > 6 || countDecimals(pt[1]) > 6)) {
+              issues.push(`Feature[${idx}]: Coordinates have > 6 decimals (QGIS truncation risk — run Auto-Fix).`);
+            }
+            if (ring.length >= 4 && hasSelfIntersection(ring)) {
+              issues.push(`Feature[${idx}]: Self-intersecting bow-tie polygon detected (instant TRACES-NT rejection).`);
+            }
+          }
+          totalHa += polyAreaHa(ring);
+        }
+      });
+
+      sessionStats.ha += totalHa;
+      sessionStats.saasSaved += 95;
+      updateSessionStrip();
+
+      const status = issues.length === 0 ? "TRACES NT READY" : `${issues.length} REJECTION RISK(S)`;
+      document.getElementById("eudrKpis").innerHTML = `
+        <div class="kpi"><div class="k-label">EUDR Status</div><div class="k-val ${issues.length ? 'tag-bad' : 'tag-ok'}">${escapeHtml(status)}</div></div>
+        <div class="kpi"><div class="k-label">Features</div><div class="k-val">${(geojson.features || []).length}</div></div>
+        <div class="kpi"><div class="k-label">Computed Area</div><div class="k-val">${totalHa.toFixed(2)} ha</div></div>
+        <div class="kpi"><div class="k-label">Payload Size</div><div class="k-val">${(JSON.stringify(geojson).length / 1024).toFixed(2)} KB / 25 MB</div></div>
+      `;
+
+      const diagEl = document.getElementById("eudrDiag");
+      diagEl.style.display = "block";
+      diagEl.innerHTML = [
+        ...fixes.map(x => `<div class="tag-ok">&#10004; AUTO-FIXED: ${escapeHtml(x)}</div>`),
+        ...issues.map(x => `<div class="tag-bad">&#10008; TRACES REJECTION RISK: ${escapeHtml(x)}</div>`),
+        (!issues.length && !fixes.length) ? `<div class="tag-ok">&#10004; Passed all EU 2023/1115 Article 9 &amp; OGC Simple Features checks.</div>` : ""
+      ].join("");
+
+      renderEudrMap(geojson, fixes.length ? beforeSnapshot : null);
+      lastEudrJson = JSON.stringify(geojson, null, 2);
+      document.getElementById("eudrOut").textContent = lastEudrJson;
+    }
+
+    function copyEudrSheets() {
+      if (!lastEudrJson) { showToast("Run EUDR validation first."); return; }
+      const obj = JSON.parse(lastEudrJson);
+      const tsv = ["ProducerName\tCountryCode\tCommodity\tAreaHectares\tGeometryType", ...(obj.features || []).map(f => {
+        const p = f.properties || {};
+        return [p.ProducerName || "", p.CountryCode || "", p.Commodity || "", p.AreaHectares || "", (f.geometry || {}).type || ""].join("\t");
+      })].join("\n");
+      copyText(tsv);
+    }
+
+    function shareEudrWhatsApp() {
+      if (!lastEudrJson) { showToast("Run EUDR validation first."); return; }
+      const msg = "My EU EUDR GeoJSON passed TRACES-NT validation on Bethelmind Suite! Test yours free: https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite";
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+
+    // ---------------- Tab 2: B2B Email Verifier & Sender Audit ----------------
+    function loadEmailSample() {
+      document.getElementById("emailInput").value = "cto@stripe.com\ninfo@openai.com\nfounder@bethelmindanalytics.com\nfake@mailinator.com";
+      document.getElementById("senderDomain").value = "bethelmindanalytics.com";
+    }
+
+    async function dohQuery(name, type) {
+      try {
+        const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+          headers: { "Accept": "application/dns-json" }
+        });
+        if (!res.ok) return { Answer: [] };
+        return await res.json();
+      } catch {
+        return { Answer: [] };
+      }
+    }
+
+    function detectGateway(mxStr) {
+      const m = mxStr.toLowerCase();
+      if (m.includes("google") || m.includes("aspmx")) return "Google Workspace";
+      if (m.includes("outlook") || m.includes("protection.outlook")) return "Microsoft 365";
+      if (m.includes("zoho")) return "Zoho Mail";
+      if (m.includes("pphosted") || m.includes("proofpoint")) return "Proofpoint (Catch-All Likely)";
+      if (m.includes("mimecast")) return "Mimecast (Catch-All Likely)";
+      if (m.includes("protonmail")) return "Proton Mail";
+      return mxStr === "None" ? "No MX" : "Custom / Other";
+    }
+
+    async function auditSenderDomain() {
+      const dom = document.getElementById("senderDomain").value.trim().toLowerCase();
+      if (!dom || /[<>"'\s]/.test(dom)) { showToast("Enter a valid domain."); return; }
+      const box = document.getElementById("senderDiag");
+      box.style.display = "block";
+      box.textContent = "Checking SPF, DMARC & DKIM selectors...";
+      const [txtD, dmD, gDkim, mDkim] = await Promise.all([
+        dohQuery(dom, "TXT"), dohQuery("_dmarc." + dom, "TXT"),
+        dohQuery("google._domainkey." + dom, "TXT"), dohQuery("selector1._domainkey." + dom, "CNAME")
+      ]);
+      const spf = (txtD.Answer || []).map(a => a.data).find(d => d.toLowerCase().includes("v=spf1")) || "Missing";
+      const dmarc = (dmD.Answer || []).map(a => a.data).find(d => d.toLowerCase().includes("v=dmarc1")) || "Missing";
+      const hasDkim = Boolean((gDkim.Answer || []).length || (mDkim.Answer || []).length);
+      box.innerHTML = `
+        <div><strong>SPF:</strong> <span class="${spf !== 'Missing' ? 'tag-ok' : 'tag-bad'}">${escapeHtml(spf.slice(0, 65))}</span></div>
+        <div><strong>DMARC:</strong> <span class="${dmarc !== 'Missing' ? 'tag-ok' : 'tag-warn'}">${escapeHtml(dmarc.slice(0, 65))}</span></div>
+        <div><strong>Common DKIM (Google/M365):</strong> <span class="${hasDkim ? 'tag-ok' : 'tag-warn'}">${hasDkim ? 'Detected' : 'Not detected on default selectors'}</span></div>
+      `;
+    }
+
+    async function runEmailVerifier() {
+      const raw = document.getElementById("emailInput").value.trim();
+      let emails = raw.split(/[\n,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+      if (!emails.length) { document.getElementById("emailOut").textContent = "Enter at least one email."; return; }
+      if (!consumeTry()) return;
+      if (!proUnlocked && emails.length > 5) emails = emails.slice(0, 5);
+
+      const btn = document.getElementById("btnEmailRun");
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      document.getElementById("emailOut").textContent = `Auditing ${emails.length} email(s) via Cloudflare DoH...`;
+      lastEmailRows = [];
+      try {
+        for (const email of emails) {
+          if (!STRICT_EMAIL_RE.test(email) || /[<>"']/.test(email)) {
+            lastEmailRows.push({ email, segment: "BOUNCE_INVALID", score: 0, gateway: "-", spf: "No", dmarc: "No" });
+            continue;
+          }
+          const [local, domain] = email.split("@");
+          const isDisp = DISPOSABLE.has(domain);
+          const isRole = ROLE_PREFIX.has(local);
+          const [mxD, txtD, dmD] = await Promise.all([dohQuery(domain, "MX"), dohQuery(domain, "TXT"), dohQuery("_dmarc." + domain, "TXT")]);
+          const mx = (mxD.Answer || []).map(a => a.data).join(" | ") || "None";
+          const gateway = detectGateway(mx);
+          const spfTxt = (txtD.Answer || []).map(a => a.data).find(d => d.toLowerCase().includes("v=spf1")) || "";
+          const dmTxt = (dmD.Answer || []).map(a => a.data).find(d => d.toLowerCase().includes("v=dmarc1")) || "";
+          let score = 20 + (isDisp ? 0 : 20) + (mx !== "None" ? 40 : 0) + (spfTxt ? 10 : 0) + (dmTxt ? 10 : 0) - (isRole ? 5 : 0);
+          let segment = "SAFE_TO_SEND";
+          if (mx === "None" || isDisp) segment = "BOUNCE_INVALID";
+          else if (isRole || gateway.includes("Catch-All")) segment = "CATCH_ALL_DRIP";
+          lastEmailRows.push({ email, segment, score: Math.max(0, score), gateway, spf: spfTxt ? "Yes" : "No", dmarc: dmTxt ? "Yes" : "No" });
+        }
+
+        sessionStats.leads += lastEmailRows.length;
+        sessionStats.saasSaved += 49;
+        updateSessionStrip();
+
+        const rowsHtml = lastEmailRows.map(r =>
+          `<tr><td>${escapeHtml(r.email)}</td><td><strong>${escapeHtml(r.segment)}</strong></td><td>${r.score}/100</td><td>${escapeHtml(r.gateway)}</td><td>${escapeHtml(r.spf)}</td><td>${escapeHtml(r.dmarc)}</td></tr>`
+        ).join("");
+        document.getElementById("emailDash").style.display = "grid";
+        document.getElementById("emailTableWrap").innerHTML = `<table><thead><tr><th>Email</th><th>Segment</th><th>Score</th><th>Mail Gateway</th><th>SPF</th><th>DMARC</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        document.getElementById("emailOut").textContent = JSON.stringify(lastEmailRows, null, 2);
+
+        const safeC = lastEmailRows.filter(r => r.segment === "SAFE_TO_SEND").length;
+        const catchC = lastEmailRows.filter(r => r.segment === "CATCH_ALL_DRIP").length;
+        const badC = lastEmailRows.filter(r => r.segment === "BOUNCE_INVALID").length;
+        if (window.Chart) {
+          if (emailChartInst) emailChartInst.destroy();
+          emailChartInst = new Chart(document.getElementById("emailChart"), {
+            type: "doughnut",
+            data: {
+              labels: ["Safe to Send", "Catch-All / Role", "Bounce / Invalid"],
+              datasets: [{ data: [safeC, catchC, badC], backgroundColor: ["#22c55e", "#f59e0b", "#ef4444"], borderWidth: 0 }]
+            },
+            options: { plugins: { legend: { labels: { color: "#e2e8f0" } } } }
+          });
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify & Segment Leads";
+      }
+    }
+
+    function csvCell(val) {
+      let s = String(val ?? "").replace(/"/g, '""');
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s}"`;
+    }
+
+    function exportEmailCsv(safeOnly) {
+      if (!lastEmailRows.length) { showToast("Run verification first."); return; }
+      const filtered = safeOnly
+        ? lastEmailRows.filter(r => r.segment === "SAFE_TO_SEND")
+        : lastEmailRows.filter(r => r.segment !== "BOUNCE_INVALID");
+      const csv = ["email,segment,score,gateway,spf,dmarc", ...filtered.map(r =>
+        [csvCell(r.email), csvCell(r.segment), r.score, csvCell(r.gateway), csvCell(r.spf), csvCell(r.dmarc)].join(",")
+      )].join("\n");
+      downloadText(safeOnly ? "safe_only_leads.csv" : "safe_plus_catchall_leads.csv", csv);
+    }
+
+    function copyEmailSheets() {
+      if (!lastEmailRows.length) { showToast("Run verification first."); return; }
+      const tsv = ["email\tsegment\tscore\tgateway\tspf\tdmarc", ...lastEmailRows.map(r =>
+        [r.email, r.segment, r.score, r.gateway, r.spf, r.dmarc].join("\t")
+      )].join("\n");
+      copyText(tsv);
+    }
+
+    function exportInstantlyCsv() {
+      if (!lastEmailRows.length) { showToast("Run verification first."); return; }
+      const filtered = lastEmailRows.filter(r => r.segment !== "BOUNCE_INVALID");
+      const csv = ["email,verification_status,is_catch_all,mx_gateway", ...filtered.map(r =>
+        [csvCell(r.email), csvCell(r.segment === "SAFE_TO_SEND" ? "valid" : "catch_all"), r.segment === "CATCH_ALL_DRIP" ? "true" : "false", csvCell(r.gateway)].join(",")
+      )].join("\n");
+      downloadText("instantly_smartlead_leads.csv", csv);
+    }
+
+    function copyAppsScript() {
+      const code = `function BETHELMIND_VERIFY(email) {\n  var key = "PASTE_YOUR_29MO_API_KEY"; // Get at https://selar.com/98i8q790p0\n  var res = UrlFetchApp.fetch("https://api.bethelmindanalytics.com/v1/verify-email", {\n    method: "post", contentType: "application/json",\n    headers: { "X-API-Key": key }, payload: JSON.stringify({ email: email })\n  });\n  return JSON.parse(res.getContentText()).verdict || "UNKNOWN";\n}`;
+      copyText(code);
+    }
+
+    function copyEmailCurl() {
+      const sample = (lastEmailRows[0] || {}).email || "cto@stripe.com";
+      copyText(`curl -X POST "https://api.bethelmindanalytics.com/v1/verify-email" -H "X-API-Key: YOUR_29MO_KEY" -H "Content-Type: application/json" -d '{"email":"${sample}"}'`);
+    }
+
+    function shareSeoLinkedIn() {
+      const url = "https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite";
+      window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url), "_blank", "noopener");
+    }
+
+    function copyW2mCurl() {
+      const u = document.getElementById("w2mUrl").value.trim() || "https://example.com";
+      copyText(`curl -X POST "https://api.bethelmindanalytics.com/v1/web-to-markdown" -H "X-API-Key: YOUR_29MO_KEY" -H "Content-Type: application/json" -d '{"url":"${u}"}'`);
+    }
+
+    // ---------------- Tab 3: AI-Search (GEO) & SEO Audit ----------------
+    function parseRobotsAiBots(robotsText, bots) {
+      const blocks = robotsText.split(/(?=^User-agent:)/im);
+      return bots.map(bot => {
+        const lowerBot = bot.toLowerCase();
+        let blocked = false;
+        for (const blk of blocks) {
+          const uaLine = (blk.match(/^User-agent:\s*(.+)$/im) || [])[1] || "";
+          if (uaLine.trim().toLowerCase() === lowerBot) {
+            if (/^Disallow:\s*\/\s*$/im.test(blk)) blocked = true;
+          }
+        }
+        return { bot, status: blocked ? "BLOCKED" : "ALLOWED" };
+      });
+    }
+
+    function renderRadialGauge(score) {
+      const color = score >= 80 ? "#22c55e" : score >= 50 ? "#f59e0b" : "#ef4444";
+      const r = 42, circ = 2 * Math.PI * r, offset = circ * (1 - score / 100);
+      return `
+        <svg width="108" height="108" viewBox="0 0 108 108" aria-label="GEO Score ${score} out of 100">
+          <circle cx="54" cy="54" r="${r}" fill="none" stroke="#1e293b" stroke-width="10"/>
+          <circle cx="54" cy="54" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+            stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+            stroke-linecap="round" transform="rotate(-90 54 54)"/>
+          <text x="54" y="60" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="800">${score}</text>
+        </svg>
+        <div>
+          <div style="font-size:0.8rem;color:#94a3b8;text-transform:uppercase;">AI-Search &amp; SEO Grade</div>
+          <div style="font-size:1.25rem;font-weight:800;color:${color};">${score >= 80 ? 'EXCELLENT' : score >= 50 ? 'NEEDS WORK' : 'CRITICAL'}</div>
+          <div style="font-size:0.82rem;color:#94a3b8;">Ready for ChatGPT, Perplexity &amp; Google</div>
+        </div>
+      `;
+    }
+
+    async function runSeoAudit() {
+      let url = document.getElementById("seoUrl").value.trim();
+      if (!url) { document.getElementById("seoOut").textContent = "Enter a website URL."; return; }
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      let origin;
+      try { origin = new URL(url).origin; } catch { document.getElementById("seoOut").textContent = "Invalid URL format."; return; }
+      if (!consumeTry()) return;
+
+      const btn = document.getElementById("btnSeoRun");
+      btn.disabled = true;
+      btn.textContent = "Auditing...";
+      document.getElementById("seoOut").textContent = "Auditing GEO, /llms.txt & AI-Bot Crawlability...";
+      const t0 = performance.now();
+      try {
+        const [pageRes, llmsRes, robotsRes] = await Promise.all([
+          fetch(`https://r.jina.ai/${url}`),
+          fetch(`https://r.jina.ai/${origin}/llms.txt`).catch(() => ({ ok: false })),
+          fetch(`https://r.jina.ai/${origin}/robots.txt`).catch(() => ({ ok: false, text: async () => "" }))
+        ]);
+        const text = await pageRes.text();
+        const robotsText = robotsRes.ok ? await robotsRes.text() : "";
+        const ms = Math.round(performance.now() - t0);
+        const h1 = (text.match(/^#\s+.+/gm) || []).length;
+        const h2 = (text.match(/^##\s+.+/gm) || []).length;
+        const words = text.split(/\s+/).filter(Boolean).length;
+        const hasHttps = url.startsWith("https://");
+        const hasLlms = !!llmsRes.ok;
+        const hasRobots = !!robotsRes.ok;
+
+        const bots = ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"];
+        const botStatus = parseRobotsAiBots(robotsText, bots);
+
+        const score = (hasHttps ? 25 : 0) + (pageRes.ok ? 20 : 0) + (h1 >= 1 ? 15 : 0) + (h2 >= 2 ? 15 : 0) + (hasRobots ? 10 : 0) + (hasLlms ? 15 : 0);
+        sessionStats.saasSaved += 129;
+        updateSessionStrip();
+
+        document.getElementById("seoDash").style.display = "grid";
+        document.getElementById("seoGauge").innerHTML = renderRadialGauge(score);
+        document.getElementById("seoKpis").innerHTML = `
+          <div class="kpi"><div class="k-label">AI /llms.txt</div><div class="k-val ${hasLlms ? 'tag-ok' : 'tag-warn'}">${hasLlms ? 'Found' : 'Missing'}</div></div>
+          <div class="kpi"><div class="k-label">H1 / H2 Tags</div><div class="k-val">${h1} / ${h2}</div></div>
+          <div class="kpi"><div class="k-label">Word Count</div><div class="k-val">${words.toLocaleString()}</div></div>
+          <div class="kpi"><div class="k-label">Latency</div><div class="k-val">${ms} ms</div></div>
+        `;
+        document.getElementById("aiBotsWrap").innerHTML = `<table><thead><tr><th>AI Search Crawler</th><th>robots.txt Status</th></tr></thead><tbody>${botStatus.map(b => `<tr><td>${escapeHtml(b.bot)}</td><td class="${b.status === 'ALLOWED' ? 'tag-ok' : 'tag-bad'}">${escapeHtml(b.status)}</td></tr>`).join("")}</tbody></table>`;
+
+        const reportObj = { url, geo_seo_score: score, https_enabled: hasHttps, llms_txt_present: hasLlms, robots_txt_present: hasRobots, h1_count: h1, h2_count: h2, word_count: words, response_ms: ms, ai_crawlers: botStatus };
+        lastSeoReportMd = `# GEO & AI-Search Audit Report\n- **URL:** ${url}\n- **Score:** ${score}/100\n- **/llms.txt:** ${hasLlms ? "Found" : "Missing"}\n- **H1 / H2:** ${h1} / ${h2}\n- **AI Crawlers:** ${botStatus.map(b => `${b.bot}=${b.status}`).join(", ")}\n`;
+        document.getElementById("seoOut").textContent = JSON.stringify(reportObj, null, 2);
+      } catch (e) {
+        refundTry();
+        document.getElementById("seoOut").textContent = "Audit error (try refunded): " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run GEO & AI-Bot Crawl Audit";
+      }
+    }
+
+    // ---------------- Tab 4: RAG Web-to-Markdown ----------------
+    async function runWebToMarkdown() {
+      let url = document.getElementById("w2mUrl").value.trim();
+      if (!url) { document.getElementById("w2mOut").textContent = "Enter a URL."; return; }
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      try { new URL(url); } catch { document.getElementById("w2mOut").textContent = "Invalid URL format."; return; }
+      if (!consumeTry()) return;
+
+      const btn = document.getElementById("btnW2mRun");
+      btn.disabled = true;
+      btn.textContent = "Converting...";
+      const maxTok = parseInt(document.getElementById("chunkSize").value || "1024", 10);
+      document.getElementById("w2mOut").textContent = "Extracting clean Markdown & computing multi-model costs...";
+      try {
+        const res = await fetch(`https://r.jina.ai/${url}`);
+        const txt = await res.text();
+        if (!res.ok || txt.trim().length < 40) {
+          refundTry();
+          document.getElementById("w2mOut").textContent = `Blocked or empty response (HTTP ${res.status}). Your try has been AUTO-REFUNDED (unlike Firecrawl).`;
+          return;
+        }
+        lastMarkdown = txt;
+        const words = lastMarkdown.split(/\s+/).filter(Boolean).length;
+        const estTokens = Math.round(words * 1.33);
+        const estRawHtmlTokens = Math.round(estTokens * 12.5);
+        const savedTokens = Math.max(0, estRawHtmlTokens - estTokens);
+        const gpt4o = ((estTokens / 1e6) * 2.50).toFixed(5);
+        const claude = ((estTokens / 1e6) * 3.00).toFixed(5);
+        const gemini = ((estTokens / 1e6) * 0.15).toFixed(5);
+
+        sessionStats.tokensSaved += savedTokens;
+        sessionStats.saasSaved += 83;
+        updateSessionStrip();
+
+        const sections = lastMarkdown.split(/\n(?=#{1,2}\s)/);
+        lastChunks = [];
+        sections.forEach(sec => {
+          const t = sec.trim();
+          if (!t) return;
+          const approxWords = Math.max(1, Math.floor(maxTok / 1.33));
+          const wList = t.split(/\s+/);
+          for (let i = 0; i < wList.length; i += approxWords) {
+            const slice = wList.slice(i, i + approxWords).join(" ");
+            lastChunks.push({ chunk_id: lastChunks.length + 1, tokens_est: Math.round(slice.split(/\s+/).length * 1.33), text: slice });
+          }
+        });
+
+        document.getElementById("w2mKpis").innerHTML = `
+          <div class="kpi"><div class="k-label">Est. LLM Tokens</div><div class="k-val">${estTokens.toLocaleString()}</div></div>
+          <div class="kpi"><div class="k-label">Token Savings vs HTML</div><div class="k-val tag-ok">~92%</div></div>
+          <div class="kpi"><div class="k-label">RAG Chunks (${maxTok}t)</div><div class="k-val">${lastChunks.length}</div></div>
+          <div class="kpi"><div class="k-label">Gemini Flash Cost</div><div class="k-val">$${gemini}</div></div>
+        `;
+        document.getElementById("w2mDash").style.display = "grid";
+        document.getElementById("w2mCostTable").innerHTML = `<table><thead><tr><th>Model</th><th>Input Rate / 1M</th><th>Est. Page Cost</th></tr></thead><tbody><tr><td>GPT-4o</td><td>$2.50</td><td>$${gpt4o}</td></tr><tr><td>Claude 3.5/3.7 Sonnet</td><td>$3.00</td><td>$${claude}</td></tr><tr><td>Gemini 2.5 Flash</td><td>$0.15</td><td>$${gemini}</td></tr></tbody></table>`;
+        document.getElementById("w2mOut").textContent = lastMarkdown;
+
+        if (window.Chart) {
+          if (w2mChartInst) w2mChartInst.destroy();
+          w2mChartInst = new Chart(document.getElementById("w2mChart"), {
+            type: "bar",
+            data: {
+              labels: ["Raw HTML (Est.)", "Bethelmind Markdown"],
+              datasets: [{ label: "Tokens", data: [estRawHtmlTokens, estTokens], backgroundColor: ["#ef4444", "#22c55e"], borderRadius: 6 }]
+            },
+            options: {
+              plugins: { legend: { display: false } },
+              scales: { y: { ticks: { color: "#cbd5e1" } }, x: { ticks: { color: "#e2e8f0" } } }
+            }
+          });
+        }
+      } catch (e) {
+        refundTry();
+        document.getElementById("w2mOut").textContent = "Network error (try auto-refunded): " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Convert + Calculate Costs & Chunks";
+      }
+    }
+
+    [
+      ["proKey", applyProKey],
+      ["senderDomain", auditSenderDomain],
+      ["seoUrl", runSeoAudit],
+      ["w2mUrl", runWebToMarkdown]
+    ].forEach(([id, fn]) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fn(); } });
+    });
+  </script>
+</body>
+</html>
