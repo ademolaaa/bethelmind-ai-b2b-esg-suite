@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bethelmind-ai-b2b-esg-suite": {
+      "type": "streamable-http",
+      "url": "https://mcp.bethelmindanalytics.com/mcp"
+    }
+  }
+}
