@@ -1,62 +1,51 @@
-## ?? Get Pro Licenses & Live APIs
+# Bethelmind AI, B2B & ESG Suite (MCP Server)
 
-- **Live EU ESG API Docs**: https://esg.bethelmindanalytics.com/docs
-- **Live B2B & Web API Docs**: https://api.bethelmindanalytics.com/docs
-- **Hosted Streamable HTTP MCP**: `https://mcp.bethelmindanalytics.com/mcp`
-- **Apify Store (Pay-Per-Event)**:
-  - [EU ESG Compliance Suite](https://apify.com/thankful_flatworm/eu-esg-compliance-suite)
-  - [HTML & URL to Clean LLM Markdown](https://apify.com/thankful_flatworm/html-to-llm-markdown-cleaner)
-  - [SEO, Redirect & SSL Security Inspector](https://apify.com/thankful_flatworm/seo-ssl-redirect-inspector)
+[![Glama MCP](https://glama.ai/mcp/servers/ademolaaa/bethelmind-ai-b2b-esg-suite/badges/score.svg)](https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite)
+![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-brightgreen)
+![Tools](https://img.shields.io/badge/Tools-11%2B%20Live-blue)
 
-### ?? Direct Selar Pro Product Licenses
-- **10_in_1_bundle**: https://selar.com/r7e7yi9928
-- **qr_code_link_clipper**: https://selar.com/3319711888
-- **b2b_lead_domain_verifier**: https://selar.com/9h6177v2c7
-- **seo_redirect_ssl_inspector**: https://selar.com/9t78cau7s6
-- **html_url_llm_markdown_api**: https://selar.com/y911996m3v
-- **eu_green_claims_api**: https://selar.com/99gzc69895
-- **nlp_entity_readability_api**: https://selar.com/1shu576051
-- **messy_csv_lead_normalizer_api**: https://selar.com/m7018b8709
-- **phone_e164_iban_vat_api**: https://selar.com/7e05r54ia2
-- **ip_reverse_dns_rdap_intel_api**: https://selar.com/9c266168h9
-- **global_fiat_fx_rates_api**: https://selar.com/v025u43705
-- **eudr_geojson_polygon_validator_api**: https://selar.com/6171x73613
-- **scope3_carbon_ledger_api**: https://selar.com/6071872j11
-- **world_bank_esf_ifc_esia_api**: https://selar.com/75n1mu9171
-- **eu_cbam_emissions_xml_api**: https://selar.com/0531y7z00e
-- **storefront**: https://selar.com/m/oyelakintosin
+11+ production MCP tools for **B2B lead & domain verification**, **Web/SEO/GEO auditing**, and **EU ESG regulatory compliance** (EUDR GeoJSON, EU CBAM XML, Scope 3 Carbon, World Bank ESF) over Streamable HTTP.
+
+- **Remote MCP Endpoint:** `https://mcp.bethelmindanalytics.com/mcp`
+- **Official MCP Registry:** `io.github.ademolaaa/bethelmind-ai-b2b-esg-suite`
 
 ---
 
-# Bethelmind AI, B2B & EU ESG Compliance Suite
+## Quick Connect (Claude, Cursor, Windsurf, ChatGPT)
 
-Live **Browser Extensions** and **REST APIs** for B2B Lead Verification, LLM Markdown, SEO/SSL Audits, QR Codes, Academic Citations, and EU ESG Compliance.
+Add this to your `.mcp.json` or MCP client config:
 
-- **Interactive Demo (Hugging Face):** https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite
-- **10-in-1 All-Access Pro Bundle:** https://selar.com/r7e7yi9928
+```json
+{
+  "mcpServers": {
+    "bethelmind-ai-b2b-esg-suite": {
+      "type": "streamable-http",
+      "url": "https://mcp.bethelmindanalytics.com/mcp"
+    }
+  }
+}
+```
 
-## Browser Extensions (Chrome, Edge & Firefox)
-| Extension | Install / Pro |
-| :--- | :--- |
-| **B2B Lead & Domain Verifier** | [Chrome Web Store](https://chromewebstore.google.com/detail/bdjkfekcjfdalobaiadlkooeciecpden) · [Pro License](https://selar.com/9h6177v2c7) |
-| **SEO, Redirect & SSL Security Inspector** | [Pro License](https://selar.com/9t78cau7s6) |
-| **1-Click QR Code & Link Clipper** | [Pro License](https://selar.com/3319711888) |
-| **AI Page-to-Markdown & Readability Clipper** | [Pro Bundle](https://selar.com/r7e7yi9928) |
-| **Academic Citation & Readability Assistant** | [Pro Bundle](https://selar.com/r7e7yi9928) |
+---
 
-## 5 Environmental & EU ESG Compliance APIs
-| API | Zyla Free Trial | Pro Key |
+## Included Tools & Direct Pro Access
+
+| Category | Tools | Pro Access |
 | :--- | :--- | :--- |
-| **EU Green Claims & Anti-Greenwashing API** | [Try on Zyla](https://zylalabs.com/api-marketplace/other/eu+green+claims+and+anti-greenwashing+api/16342) | [Pro Key](https://selar.com/99gzc69895) |
-| **EUDR GeoJSON Polygon Validator API** | [Try on Zyla](https://zylalabs.com/api-marketplace/other/eudr+geojson+polygon+validator+api/16343) | [Pro Key](https://selar.com/6171x73613) |
-| **Scope 3 Carbon Ledger & Invoice Parser API** | [Try on Zyla](https://zylalabs.com/api-marketplace/other/scope+3+carbon+ledger+and+invoice+parser+api/16344) | [Pro Key](https://selar.com/6071872j11) |
-| **World Bank ESF & IFC ESIA Safeguard API** | [Try on Zyla](https://zylalabs.com/api-marketplace/other/world+bank+esf+and+ifc+esia+safeguard+api/16345) | [Pro Key](https://selar.com/75n1mu9171) |
-| **EU CBAM Emissions & XML Validator API** | [Try on Zyla](https://zylalabs.com/api-marketplace/other/eu+cbam+emissions+and+xml+validator+api/16346) | [Pro Key](https://selar.com/0531y7z00e) |
+| **B2B Lead & Domain** | `verify_b2b_email`, `inspect_company_domain`, `batch_verify_leads`, `verify_business_license` | [Selar Pro](https://selar.com/9h6177v2c7) |
+| **Web, SEO & GEO** | `html_to_markdown`, `audit_seo_geo_readiness` | [HTML-to-MD](https://selar.com/y911996m3v) · [SEO/SSL](https://selar.com/9t78cau7s6) |
+| **EU ESG & Carbon** | `validate_eudr_geojson`, `generate_eu_cbam_xml`, `calculate_scope3_carbon`, `screen_world_bank_esf`, `score_esg_supplier_risk` | [EUDR](https://selar.com/6171x73613) · [CBAM](https://selar.com/0531y7z00e) · [Scope 3](https://selar.com/6071872j11) · [ESF](https://selar.com/75n1mu9171) |
+| **Enterprise Bundle** | All 11+ Tools, APIs & Datasets | [Selar (₦650,000)](https://selar.com/7f767345z8) · [Gumroad ($499)](https://bethelmind.gumroad.com/l/szhrhy) |
 
-## B2B, AI & Developer REST APIs
-- **HTML & URL to LLM Markdown API:** [Pro Key](https://selar.com/y911996m3v)
-- **NLP Entity & Readability API:** [Pro Key](https://selar.com/1shu576051)
-- **Messy CSV & Lead Normalizer API:** [Pro Key](https://selar.com/m7018b8709)
-- **Phone E164, IBAN & VAT Validator API:** [Pro Key](https://selar.com/7e05r54ia2)
-- **IP Reverse DNS & RDAP Intel API:** [Pro Key](https://selar.com/9c266168h9)
-- **Global Fiat FX Exchange Rates API:** [Pro Key](https://selar.com/v025u43705)
+---
+
+## 24/7 Telegram Bots, Docs & Support
+
+- **All-in-One Telegram Bot:** https://t.me/BethelmindSuiteBot
+- **Telegram Channel:** https://t.me/BethelmindGrowth
+- **Dedicated Bots:** `@BethelmindEmailVerifyBot` · `@BethelmindSeoAuditBot` · `@BethelmindWebToMdBot` · `@BethelmindEsgEudrBot`
+- **EU ESG API Docs:** https://esg.bethelmindanalytics.com/docs
+- **B2B & Web API Docs:** https://api.bethelmindanalytics.com/docs
+- **Apify Store:** https://apify.com/thankful_flatworm/eu-esg-compliance-suite
+- **All Products:** https://selar.com/m/oyelakintosin
+- **Custom Pipelines & Retainers:** https://www.bethelmindanalytics.com | `bethelmindrecruit@gmail.com`
