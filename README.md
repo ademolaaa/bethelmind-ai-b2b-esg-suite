@@ -9,6 +9,8 @@
 - **Remote MCP Endpoint:** `https://mcp.bethelmindanalytics.com/mcp`
 - **Official MCP Registry:** `io.github.ademolaaa/bethelmind-ai-b2b-esg-suite`
 
+![Live EUDR GeoJSON Demo](demo.png)
+
 ---
 
 ## Quick Connect (Claude, Cursor, Windsurf, ChatGPT)
