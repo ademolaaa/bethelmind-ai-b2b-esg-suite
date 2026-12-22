@@ -136,14 +136,15 @@
   <main class="container">
     <h1>Bethelmind AI &amp; B2B Productivity Suite</h1>
     <p class="subtitle">
-      Live Executive Dashboard &amp; Compliance Playground (<strong>2 free tries per visitor</strong>).
-      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">Unlock Unlimited ($29/mo)</a> &bull;
-      <a href="https://t.me/BethelmindGrowth" target="_blank" rel="noopener">5 Free Telegram Bots</a>
+      Live Executive Dashboard &amp; Compliance Sandbox (<strong>2 free tries per tool</strong>).
+      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">Get 25,000 Credits/mo ($29/mo Selar Pro)</a> &bull;
+      <a href="https://t.me/BethelmindGrowth" target="_blank" rel="noopener">5 Free Telegram Bots</a> &bull;
+      <a href="https://api.bethelmindanalytics.com/redeem" target="_blank" rel="noopener">Redeem DealMirror/AppSumo</a>
     </p>
 
     <div class="anchor-strip">
-      <span>Replaces <s>$99/mo ZeroBounce</s> + <s>$99/mo Firecrawl</s> + <s>&euro;90/profile EUDR</s> + <s>$129/mo Semrush/Ahrefs</s> = <strong>$400+/mo</strong></span>
-      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener" style="color:var(--ok);font-weight:700;">Switch All 4 Tools for $29/mo &rarr;</a>
+      <span>Replaces <s>$99/mo ZeroBounce</s> + <s>$99/mo Firecrawl</s> + <s>&euro;90+/profile EUDR</s> + <s>$129/mo Semrush/Ahrefs</s> + <s>$495/mo Clay API</s> = <strong>$400+/mo</strong></span>
+      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener" style="color:var(--ok);font-weight:700;">1 Unified bm_ Key &bull; 25,000 Credits/mo ($29/mo) &rarr;</a>
     </div>
 
     <!-- Live Session Impact Strip -->
@@ -155,24 +156,26 @@
     </div>
 
     <div class="quota-bar">
-      <span class="badge" id="quotaBadge">Free Tries Remaining: 2 / 2</span>
+      <span class="badge" id="quotaBadge">Free Tries (EUDR): 2 / 2</span>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
         <button class="btn-secondary" style="min-height:36px;padding:6px 12px;" onclick="window.print()">Save Branded PDF Report</button>
-        <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">Upgrade to Unlimited ($29/mo) &rarr;</a>
+        <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">Get 25,000 Credits/mo ($29/mo) &rarr;</a>
       </div>
     </div>
 
     <div class="pro-box">
-      <input type="password" id="proKey" aria-label="Pro API Key" placeholder="Optional: Paste BETHELMIND_API_KEY (BM-PRO-...)" />
+      <input type="password" id="proKey" aria-label="Unified API Key" placeholder="Optional: Paste unified API key (bm_... or BM-PRO-...)" />
       <button class="btn-secondary" onclick="applyProKey()">Apply Key</button>
       <span id="proStatus" style="font-size:0.85rem;color:var(--muted);"></span>
     </div>
 
     <div id="upgradeBanner" class="upgrade-modal" role="alert">
-      <strong>Free Playground Limit Reached (2 / 2 Used)</strong><br />
-      Unlock unlimited bulk CSV runs, API access &amp; all 4 tools for <strong>$29/mo</strong> at
-      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">selar.com/98i8q790p0</a>
-      or use our <strong>5 Free Telegram Bots</strong> at
+      <strong>Free Sandbox Limit Reached (2 / 2 Used for This Tool)</strong><br />
+      Get <strong>25,000 Credits/mo ($29/mo Selar Pro, 3 API keys, 60 RPM)</strong> at
+      <a href="https://selar.com/98i8q790p0" target="_blank" rel="noopener">selar.com/98i8q790p0</a>,
+      redeem DealMirror/AppSumo codes at
+      <a href="https://api.bethelmindanalytics.com/redeem" target="_blank" rel="noopener">api.bethelmindanalytics.com/redeem</a>,
+      or use our <strong>5 Free Telegram Bots</strong> (link key with <code>/link bm_YOUR_API_KEY</code>) at
       <a href="https://t.me/BethelmindGrowth" target="_blank" rel="noopener">t.me/BethelmindGrowth</a>.
     </div>
 
@@ -421,7 +424,7 @@
     function updateBadge() {
       const rem = Math.max(0, MAX_TRIES - getUsed(activeTool));
       document.getElementById("quotaBadge").textContent = proUnlocked
-        ? "Pro Key Active — Unlimited Access"
+        ? "Unified API Key Active — Sandbox Unlocked"
         : `Free Tries (${activeTool.toUpperCase()}): ${rem} / ${MAX_TRIES}`;
       document.getElementById("upgradeBanner").style.display = (!proUnlocked && rem === 0) ? "block" : "none";
     }
@@ -429,13 +432,13 @@
 
     function applyProKey() {
       const val = document.getElementById("proKey").value.trim();
-      if (val.startsWith("BM-PRO-") && val.length >= 15) {
+      if ((val.startsWith("bm_") && val.length >= 12) || (val.startsWith("BM-PRO-") && val.length >= 15)) {
         proUnlocked = true;
-        document.getElementById("proStatus").textContent = "Unlocked!";
+        document.getElementById("proStatus").textContent = "Key Applied!";
         document.getElementById("proStatus").style.color = "var(--ok)";
       } else {
         proUnlocked = false;
-        document.getElementById("proStatus").textContent = "Invalid key format.";
+        document.getElementById("proStatus").textContent = "Invalid key format (use bm_... or BM-PRO-...).";
         document.getElementById("proStatus").style.color = "var(--warn)";
       }
       updateBadge();
@@ -448,7 +451,7 @@
       if (used >= MAX_TRIES) {
         updateBadge();
         document.getElementById("upgradeBanner").scrollIntoView({ behavior: "smooth", block: "center" });
-        showToast(`2/2 Free Tries used for ${toolId.toUpperCase()}. Upgrade or apply a Pro Key.`);
+        showToast(`2/2 Free Tries used for ${toolId.toUpperCase()}. Upgrade or apply a bm_... key.`);
         return false;
       }
       map[toolId] = used + 1;
@@ -485,7 +488,7 @@
     }
 
     function copyMcpConfig() {
-      const cfg = { mcpServers: { "bethelmind-b2b-esg": { type: "streamable-http", url: "https://mcp.bethelmindanalytics.com/mcp", headers: { "X-API-Key": "YOUR_29MO_BETHELMIND_API_KEY" } } } };
+      const cfg = { mcpServers: { "bethelmind-b2b-esg": { type: "streamable-http", url: "https://mcp.bethelmindanalytics.com/mcp", headers: { "X-API-Key": "bm_YOUR_API_KEY" } } } };
       copyText(JSON.stringify(cfg, null, 2));
     }
 
@@ -499,7 +502,7 @@
       const node = {
         name: `Bethelmind ${tool.toUpperCase()}`,
         type: "n8n-nodes-base.httpRequest",
-        parameters: { method: "POST", url: endpoints[tool] || endpoints.email, sendHeaders: true, headerParameters: { parameters: [{ name: "X-API-Key", value: "YOUR_29MO_KEY" }] } }
+        parameters: { method: "POST", url: endpoints[tool] || endpoints.email, sendHeaders: true, headerParameters: { parameters: [{ name: "X-API-Key", value: "bm_YOUR_API_KEY" }] } }
       };
       copyText(JSON.stringify(node, null, 2));
     }
@@ -1035,13 +1038,13 @@
     }
 
     function copyAppsScript() {
-      const code = `function BETHELMIND_VERIFY(email) {\n  var key = "PASTE_YOUR_29MO_API_KEY"; // Get at https://selar.com/98i8q790p0\n  var res = UrlFetchApp.fetch("https://api.bethelmindanalytics.com/v1/verify-email", {\n    method: "post", contentType: "application/json",\n    headers: { "X-API-Key": key }, payload: JSON.stringify({ email: email })\n  });\n  return JSON.parse(res.getContentText()).verdict || "UNKNOWN";\n}`;
+      const code = `function BETHELMIND_VERIFY(email) {\n  var key = "bm_YOUR_API_KEY"; // 25,000 credits/mo at https://selar.com/98i8q790p0\n  var res = UrlFetchApp.fetch("https://api.bethelmindanalytics.com/v1/verify-email", {\n    method: "post", contentType: "application/json",\n    headers: { "X-API-Key": key }, payload: JSON.stringify({ email: email })\n  });\n  return JSON.parse(res.getContentText()).verdict || "UNKNOWN";\n}`;
       copyText(code);
     }
 
     function copyEmailCurl() {
       const sample = (lastEmailRows[0] || {}).email || "cto@stripe.com";
-      copyText(`curl -X POST "https://api.bethelmindanalytics.com/v1/verify-email" -H "X-API-Key: YOUR_29MO_KEY" -H "Content-Type: application/json" -d '{"email":"${sample}"}'`);
+      copyText(`curl -X POST "https://api.bethelmindanalytics.com/v1/verify-email" -H "X-API-Key: bm_YOUR_API_KEY" -H "Content-Type: application/json" -d '{"email":"${sample}"}'`);
     }
 
     function shareSeoLinkedIn() {
@@ -1051,7 +1054,7 @@
 
     function copyW2mCurl() {
       const u = document.getElementById("w2mUrl").value.trim() || "https://example.com";
-      copyText(`curl -X POST "https://api.bethelmindanalytics.com/v1/web-to-markdown" -H "X-API-Key: YOUR_29MO_KEY" -H "Content-Type: application/json" -d '{"url":"${u}"}'`);
+      copyText(`curl -X POST "https://api.bethelmindanalytics.com/v1/web-to-markdown" -H "X-API-Key: bm_YOUR_API_KEY" -H "Content-Type: application/json" -d '{"url":"${u}"}'`);
     }
 
     // ---------------- Tab 3: AI-Search (GEO) & SEO Audit ----------------
