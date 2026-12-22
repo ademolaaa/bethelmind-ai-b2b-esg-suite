@@ -22,7 +22,7 @@ jobs:
               "🌿 *EU Export Tip:* Pre-validate your EUDR GeoJSON polygons before customs blocks your shipment: @BethelmindEsgEudrBot!",
           ]
           tip = tips[datetime.datetime.utcnow().day % len(tips)]
-          data = json.dumps({'chat_id': '@BethelmindGrowth', 'text': tip + '\n\n🌐 Live Web Dashboard (2 Free Tries): https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite\n🔑 All-Access Key ($29/mo): https://selar.com/98i8q790p0', 'parse_mode': 'Markdown', 'disable_web_page_preview': True}).encode()
+          data = json.dumps({'chat_id': '@BethelmindGrowth', 'text': tip + '\n\n1. Test Free in Browser (2 Free Tries/Tool): https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite\n2. Link your key in any bot: `/link bm_YOUR_API_KEY`\n3. 25,000 Credits/mo ($29/mo Selar Pro): https://selar.com/98i8q790p0', 'parse_mode': 'Markdown', 'disable_web_page_preview': True}).encode()
           req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TG_TOKEN']}/sendMessage", data=data, headers={'Content-Type': 'application/json'})
           with urllib.request.urlopen(req) as r:
               print('POSTED:', r.status)
