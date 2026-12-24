@@ -41,6 +41,15 @@ Add this to your `.mcp.json` or MCP client config:
 
 ---
 
+
+## Rate Limits, Authentication & Reviewer Trial Keys
+
+- **Free Tier:** `15 calls/day` **per IP** (protected by a `200 calls/day` global free safety ceiling).
+- **Authentication:** Every tool accepts an optional `api_key` parameter (default `""`). Pro keys (`$29/mo` at https://selar.com/98i8q790p0) and trial keys bypass the free tier.
+- **Evaluator / Reviewer Trial Keys:** Evaluating for a team, integration, or public review? Email **`bethelmindrecruit@gmail.com`** or DM **`@BethelmindSuiteBot`** for a free **7-day / 200-call trial key**.
+
+---
+
 ## 24/7 Telegram Bots, Docs & Support
 
 - **All-in-One Telegram Bot:** https://t.me/BethelmindSuiteBot
