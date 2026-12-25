@@ -4,6 +4,8 @@
 ![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-brightgreen)
 ![Tools](https://img.shields.io/badge/Tools-11%2B%20Live-blue)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ademolaaa-bethelmind-ai-b2b-esg-suite-505b55ca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ademolaaa-bethelmind-ai-b2b-esg-suite-505b55ca)
+
 11+ production MCP tools for **B2B lead & domain verification**, **Web/SEO/GEO auditing**, and **EU ESG regulatory compliance** (EUDR GeoJSON, EU CBAM XML, Scope 3 Carbon, World Bank ESF) over Streamable HTTP.
 
 - **Remote MCP Endpoint:** `https://mcp.bethelmindanalytics.com/mcp`
