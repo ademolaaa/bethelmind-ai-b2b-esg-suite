@@ -1,5 +1,8 @@
 # Bethelmind AI, B2B & ESG Suite (MCP Server)
 
+
+> **Independent Third-Party Verification:** Tested live by **Muse Automations** — all 5 EUDR/MCP fixes verified passing. [Read the published run report](https://muse-automations.dev/club/#post-aadd6147-cc64-4a60-95f7-21ce43f61286).
+
 [![Glama MCP](https://glama.ai/mcp/servers/ademolaaa/bethelmind-ai-b2b-esg-suite/badges/score.svg)](https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite)
 ![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-brightgreen)
 ![Tools](https://img.shields.io/badge/Tools-11%2B%20Live-blue)
