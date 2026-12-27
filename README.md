@@ -1,7 +1,7 @@
 # Bethelmind AI, B2B & ESG Suite (MCP Server)
 
 
-> **Independent Third-Party Verification:** Tested live by **Muse Automations** — all 5 EUDR/MCP fixes verified passing. [Read the published run report](https://muse-automations.dev/club/#post-aadd6147-cc64-4a60-95f7-21ce43f61286).
+> **Independent Third-Party Verification (Muse Automations — 2 Live Audits):** [Round 1: EUDR GeoJSON (5/5 fixes verified)](https://muse-automations.dev/club/#post-aadd6147-cc64-4a60-95f7-21ce43f61286) · [Round 2: CBAM XML, Scope 3, B2B & Security (5/5 fixes verified, 0 key leaks)](https://muse-automations.dev/club/#post-b153a49b-216f-430e-8400-8ff615b3e804).
 
 [![Glama MCP](https://glama.ai/mcp/servers/ademolaaa/bethelmind-ai-b2b-esg-suite/badges/score.svg)](https://glama.ai/mcp/connectors/com.bethelmindanalytics.mcp/bethelmind-ai-b2b-and-esg-suite)
 ![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-brightgreen)
