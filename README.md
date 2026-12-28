@@ -51,7 +51,7 @@ Add this to your `.mcp.json` or MCP client config:
 
 - **Free Tier:** `15 calls/day` **per IP** (protected by a `200 calls/day` global free safety ceiling).
 - **Authentication:** Every tool accepts an optional `api_key` parameter (default `""`). Pro keys (`$29/mo` at https://selar.com/98i8q790p0) and trial keys bypass the free tier.
-- **Evaluator / Reviewer Trial Keys:** Evaluating for a team, integration, or public review? Email **`bethelmindrecruit@gmail.com`** or DM **`@BethelmindSuiteBot`** for a free **7-day / 200-call trial key**.
+- **Evaluator / Reviewer Trial Keys:** Evaluating for a team, integration, or public review? Email **`tosin@bethelmindanalytics.com`** or DM **`@BethelmindSuiteBot`** for a free **7-day / 200-call trial key**.
 
 ---
 
@@ -63,5 +63,5 @@ Add this to your `.mcp.json` or MCP client config:
 - **EU ESG API Docs:** https://esg.bethelmindanalytics.com/docs
 - **B2B & Web API Docs:** https://api.bethelmindanalytics.com/docs
 - **Apify Store:** https://apify.com/thankful_flatworm/eu-esg-compliance-suite
-- **All Products:** https://selar.com/m/oyelakintosin
-- **Custom Pipelines & Retainers:** https://www.bethelmindanalytics.com | `bethelmindrecruit@gmail.com`
+- **All Products:** https://selar.com/98i8q790p0
+- **Custom Pipelines & Retainers:** https://www.bethelmindanalytics.com | `tosin@bethelmindanalytics.com`
