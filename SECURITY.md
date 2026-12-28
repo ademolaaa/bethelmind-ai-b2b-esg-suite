@@ -10,7 +10,7 @@
 
 If you discover a security issue, auth bypass, SSRF risk, prompt-injection vector, or data exposure in any Bethelmind AI, B2B & ESG Suite endpoint or tool, please report it responsibly:
 
-- **Email:** `bethelmindrecruit@gmail.com` (Subject: `[SECURITY] <short summary>`)
+- **Email:** `tosin@bethelmindanalytics.com` (Subject: `[SECURITY] <short summary>`)
 - **Telegram:** `@BethelmindSuiteBot`
 
 Please include:
