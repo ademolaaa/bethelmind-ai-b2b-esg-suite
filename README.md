@@ -65,3 +65,31 @@ Add this to your `.mcp.json` or MCP client config:
 - **Apify Store:** https://apify.com/thankful_flatworm/eu-esg-compliance-suite
 - **All Products:** https://selar.com/98i8q790p0
 - **Custom Pipelines & Retainers:** https://www.bethelmindanalytics.com | `tosin@bethelmindanalytics.com`
+
+## Free 13-Template Open Safeguards, Green Energy & Climate Library
+
+All **13 free Excel/Word templates** (**361 LibreOffice-verified formulas, 0 errors**) are downloadable with zero signup from [GitHub `templates/`](https://github.com/ademolaaa/bethelmind-ai-b2b-esg-suite/tree/main/templates) and the [Live Hugging Face Space](https://huggingface.co/spaces/tosinoye/bethelmind-ai-b2b-suite):
+
+- **8 WB ESF / IFC PS Safeguards Templates** (manual offline workbooks):
+  1. `Bethelmind_WB_ESF_Living_ESCP_Tracker_2026.xlsx` (47 formulas)
+  2. `Bethelmind_ESS5_PS5_Resettlement_Register_2026.xlsx` (15 formulas)
+  3. `Bethelmind_WB_ESF_4Sheet_GRM_Template_2026.xlsx` (5 formulas)
+  4. `Bethelmind_ESS7_ESS10_Consultation_Log_2026.xlsx` (11 formulas)
+  5. `Bethelmind_Weekly_Contractor_ES_Checklist_2026.xlsx` (6 formulas)
+  6. `Bethelmind_Supplier_ESG_RFP_PreAudit_2026.xlsx` (16 formulas)
+  7. `Bethelmind_Sample_ESMP_ESAP_Matrix.docx`
+  8. `Bethelmind_Executive_Board_ESG_Risk_Brief_2026.docx`
+- **5 Green Energy & Climate Change Templates** (*live automated via API!*):
+  1. `Bethelmind_Scope123_GHG_Screening_2026.xlsx` (42 formulas — Scope 1/2/3 + top-3 hotspots)
+  2. `Bethelmind_Solar_BESS_MiniGrid_Calculator_2026.xlsx` (163 formulas — Capex, LCOE, NPV, IRR, 20-Yr avoided tCO2e)
+  3. `Bethelmind_EU_CBAM_Supplier_Worksheet_2026.xlsx` (25 formulas — outputs validated `starter_cbam_snippet` XML)
+  4. `Bethelmind_IFRS_S2_FRC_Readiness_Register_2026.xlsx` (31 formulas — 4-pillar readiness & Nigeria FRC SRG 1 gaps)
+  5. `Bethelmind_Green_Finance_DFI_Concept_Note_2026.docx` (7-section GCF/AfDB/IFC completeness check)
+
+### Live Template Automation Endpoint (All 5 Climate & Energy Templates)
+- **Supported List:** `GET https://esg.bethelmindanalytics.com/v1/template-automate/supported`
+- **Upload & Process:** `POST https://esg.bethelmindanalytics.com/v1/template-automate` (`multipart/form-data`, field: `file`, max `5 MB`)
+- **Interactive Docs:** https://esg.bethelmindanalytics.com/docs (Section `6. Template Automation`)
+- **Pro Key ($29/mo, `bm_` prefix):** https://selar.com/98i8q790p0 | **Support / Eval Keys:** tosin@bethelmindanalytics.com
+
+> *Disclaimer: Preliminary screening & draft tools only — does not replace official EU CBAM/EUDR filings, accredited verification, bankable PVsyst engineering studies, or FRC-authorized board training certificates.*
